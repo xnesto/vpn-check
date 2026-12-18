@@ -8,10 +8,9 @@
   "theme_color": "#0f172a",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230284c7'/%3E%3Cpath d='M256 96L112 160v112c0 95 61 183 144 208 83-25 144-113 144-208V160L256 96zm0 112a48 48 0 110 96 48 48 0 010-96z' fill='%23ffffff'/%3E%3C/svg%3E",
+      "src": "icon.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png"
     }
   ]
 }
