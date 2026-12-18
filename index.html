@@ -8,20 +8,24 @@
 <meta name="theme-color" content="#0f172a">
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 <style>
-body{font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;margin:0;padding:14px;text-align:center}
-h2{color:#38bdf8;margin:0 0 12px;font-size:20px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:440px;margin:0 auto 12px}
-button{background:#1e293b;color:#fff;border:2px solid #334155;border-radius:12px;padding:12px 6px;font-size:14px;font-weight:bold;cursor:pointer}
+body{font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;margin:0;padding:12px;text-align:center}
+h2{color:#38bdf8;margin:0 0 10px;font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:440px;margin:0 auto 10px}
+button{background:#1e293b;color:#fff;border:2px solid #334155;border-radius:12px;padding:10px 6px;font-size:14px;font-weight:bold;cursor:pointer}
 .sub{display:block;font-size:11px;color:#38bdf8;margin-top:2px;font-weight:normal}
-.card{background:#1e293b;border-radius:14px;padding:13px;max-width:440px;margin:0 auto 12px;border:1px solid #334155;text-align:right}
+.card{background:#1e293b;border-radius:14px;padding:12px;max-width:440px;margin:0 auto 10px;border:1px solid #334155;text-align:right}
 .title{font-size:14px;font-weight:bold;color:#38bdf8;margin-bottom:8px;text-align:center}
-select,input,textarea{width:100%;box-sizing:border-box;background:#0f172a;color:#fff;border:1px solid #475569;border-radius:9px;padding:10px;font-size:14px;margin-bottom:8px}
-textarea{height:60px;font-size:11px;direction:ltr;text-align:left}
-.bg{width:100%;background:#10b981;border:none;color:#052e16;font-size:15px;padding:12px;border-radius:10px;font-weight:bold}
-.bb{width:100%;background:#0284c7;border:none;color:#fff;font-size:14px;padding:11px;border-radius:10px;font-weight:bold;margin-bottom:6px;display:none}
-.bo{width:100%;background:#d97706;border:none;color:#fff;font-size:13px;padding:10px;border-radius:9px;font-weight:bold;margin-bottom:8px;display:none}
-#st{text-align:center;font-size:15px;font-weight:bold;margin:8px 0;color:#38bdf8}
-#pv{background:#0b1120;color:#38bdf8;padding:9px;border-radius:9px;font-family:monospace;font-size:11px;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;border:1px solid #334155;margin-bottom:8px;display:none}
+select,input,textarea{width:100%;box-sizing:border-box;background:#0f172a;color:#fff;border:1px solid #475569;border-radius:9px;padding:9px;font-size:14px;margin-bottom:8px}
+textarea{height:55px;font-size:11px;direction:ltr;text-align:left}
+.bg{width:100%;background:#10b981;border:none;color:#052e16;font-size:15px;padding:11px;border-radius:10px;font-weight:bold}
+.bb{width:100%;background:#0284c7;border:none;color:#fff;font-size:14px;padding:10px;border-radius:10px;font-weight:bold;margin-bottom:6px;display:none}
+.bo{width:100%;background:#d97706;border:none;color:#fff;font-size:13px;padding:9px;border-radius:9px;font-weight:bold;margin-bottom:8px;display:none}
+#st{text-align:center;font-size:14px;font-weight:bold;margin:8px 0;color:#38bdf8}
+.stats{display:none;grid-template-columns:1fr 1fr;gap:6px;background:#0f172a;padding:8px;border-radius:10px;margin-bottom:8px;border:1px solid #334155;font-size:12px}
+.sbox{background:#1e293b;padding:6px;border-radius:8px;text-align:center}
+.slbl{color:#94a3b8;font-size:10px;display:block}
+.sval{color:#f8fafc;font-weight:bold;font-size:12px;margin-top:2px;display:block}
+#pv{background:#0b1120;color:#38bdf8;padding:8px;border-radius:9px;font-family:monospace;font-size:11px;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;border:1px solid #334155;margin-bottom:8px;display:none}
 </style>
 </head>
 <body>
@@ -37,23 +41,28 @@ textarea{height:60px;font-size:11px;direction:ltr;text-align:left}
 <button onclick="chk('🇫🇷 فرنسا','1010996')">🇫🇷 فرنسا<span class="sub">fr1126</span></button>
 </div>
 <div class="card">
-<div class="title">🌍 اختر الدولة (جلب تلقائي + ملف راوتر فوري)</div>
+<div class="title">🌍 اختر الدولة (فحص البنق + ملف الراوتر)</div>
 <input id="q" oninput="flt()" placeholder="🔎 ابحث: البرازيل، الإمارات، UK، Japan...">
 <select id="sel"></select>
-<button class="bg" onclick="go()">⚡ فحص وتجهيز ملف الراوتر الآن</button>
+<button class="bg" onclick="go()">⚡ فحص السرعة والبنق وتجهيز الملف</button>
 <div id="st"></div>
-<button id="fb" class="bo" onclick="location.href=u">🌐 فتح الصفحة يدوياً (خيار احتياطي)</button>
+<div id="stats" class="stats">
+<div class="sbox"><span class="slbl">⚡ البنق (Ping)</span><span id="vPing" class="sval">—</span></div>
+<div class="sbox"><span class="slbl">📊 الضغط (Load)</span><span id="vLoad" class="sval">—</span></div>
+<div class="sbox"><span class="slbl">📍 المدينة / الدولة</span><span id="vLoc" class="sval">—</span></div>
+<div class="sbox"><span class="slbl">🌐 IP السيرفر</span><span id="vIp" class="sval">—</span></div>
+</div>
+<button id="fb" class="bo" onclick="location.href=u">🌐 فتح الصفحة يدوياً</button>
 <div id="pv"></div>
 <button id="dl" class="bb" onclick="dl()">📥 تنزيل ملف (.conf) للراوتر</button>
 <button id="cp" class="bb" style="background:#334155" onclick="cp()">📋 نسخ الكود الكامل</button>
 </div>
 <div class="card">
 <div class="title">⚙️ الصندوق اليدوي الاحتياطي</div>
-<textarea id="raw" oninput="man()" placeholder="ألصق نص السيرفر هنا فقط إذا استخدمت الزر البرتقالي..."></textarea>
+<textarea id="raw" oninput="man()" placeholder="ألصق نص السيرفر هنا إذا فتحته يدوياً..."></textarea>
 </div>
 <script>
-const api=["ht","tps","://","api",".","nordvpn",".","com"].join("");
-const myWorker=["ht","tps","://","young-math-73e1",".","rig36pdo",".","workers",".","dev/?url="].join("");
+const api=["ht","tps","://","api",".","nordvpn",".","com"].join(""),myWorker=["ht","tps","://","young-math-73e1",".","rig36pdo",".","workers",".","dev/?url="].join("");
 const list="30:🇧🇷 البرازيل Brazil|226:🇦🇪 الإمارات UAE|153:🇳🇱 هولندا Netherlands|106:🇮🇹 إيطاليا Italy|81:🇩🇪 ألمانيا Germany|74:🇫🇷 فرنسا France|227:🇬🇧 بريطانيا UK|228:🇺🇸 أمريكا USA|209:🇨🇭 سويسرا Switzerland|195:🇪🇸 إسبانيا Spain|220:🇹🇷 تركيا Turkey|38:🇨🇦 كندا Canada|13:🇦🇺 أستراليا Australia|108:🇯🇵 اليابان Japan|114:🇰🇷 كوريا Korea|192:🇸🇬 سنغافورة Singapore|99:🇮🇳 الهند India|174:🇵🇹 البرتغال Portugal|21:🇧🇪 بلجيكا Belgium|14:🇦🇹 النمسا Austria|208:🇸🇪 السويد Sweden|163:🇳🇴 النرويج Norway|58:🇩🇰 الدنمارك Denmark|73:🇫🇮 فنلندا Finland|173:🇵🇱 بولندا Poland|84:🇬🇷 اليونان Greece|104:🇮🇪 أيرلندا Ireland|198:🇿🇦 جنوب أفريقيا South Africa|64:🇪🇬 مصر Egypt|140:🇲🇽 المكسيك Mexico|10:🇦🇷 الأرجنتين Argentina|43:🇨🇱 تشيلي Chile|47:🇨🇴 كولومبيا Colombia|156:🇳🇿 نيوزيلندا New Zealand|96:🇭🇰 هونغ كونغ Hong Kong|211:🇹🇼 تايوان Taiwan|214:🇹🇭 تايلاند Thailand|131:🇲🇾 ماليزيا Malaysia|101:🇮🇩 إندونيسيا Indonesia|172:🇵🇭 الفلبين Philippines|234:🇻🇳 فيتنام Vietnam|57:🇨🇿 التشيك Czech|97:🇭🇺 المجر Hungary|179:🇷🇴 رومانيا Romania|33:🇧🇬 بلغاريا Bulgaria|53:🇭🇷 كرواتيا Croatia|189:🇷🇸 صربيا Serbia|193:🇸🇰 سلوفاكيا Slovakia|194:🇸🇮 سلوفينيا Slovenia|225:🇺🇦 أوكرانيا Ukraine|67:🇪🇪 إستونيا Estonia|119:🇱🇻 لاتفيا Latvia|125:🇱🇹 ليتوانيا Lithuania|126:🇱🇺 لوكسمبورغ Luxembourg|98:🇮🇸 آيسلندا Iceland|55:🇨🇾 قبرص Cyprus|134:🇲🇹 مالطا Malta|2:🇦🇱 ألبانيا Albania|27:🇧🇦 البوسنة Bosnia|129:🇲🇰 مقدونيا Macedonia|142:🇲🇩 مولدوفا Moldova|80:🇬🇪 جورجيا Georgia|51:🇨🇷 كوستاريكا Costa Rica|168:🇵🇦 بنما Panama|171:🇵🇪 بيرو Peru|3:🇩🇿 الجزائر Algeria|6:🇦🇩 أندورا Andorra|11:🇦🇲 أرمينيا Armenia|15:🇦🇿 أذربيجان Azerbaijan|16:🇧🇸 البهاما Bahamas|17:🇧🇭 البحرين Bahrain|18:🇧🇩 بنغلاديش Bangladesh|32:🇧🇳 بروناي Brunei|36:🇰🇭 كمبوديا Cambodia|61:🇩🇴 الدومينيكان Dominican|63:🇪🇨 الإكوادور Ecuador|65:🇸🇻 السلفادور El Salvador|83:🇬🇭 غانا Ghana|90:🇬🇹 غواتيمالا Guatemala|95:🇭🇳 هندوراس Honduras|103:🇮🇶 العراق Iraq|107:🇯🇲 جامايكا Jamaica|110:🇯🇴 الأردن Jordan|111:🇰🇿 كازاخستان Kazakhstan|112:🇰🇪 كينيا Kenya|115:🇰🇼 الكويت Kuwait|117:🇱🇦 لاوس Laos|120:🇱🇧 لبنان Lebanon|127:🇲🇴 ماكاو Macao|143:🇲🇨 موناكو Monaco|144:🇲🇳 منغوليا Mongolia|145:🇲🇪 الجبل الأسود Montenegro|147:🇲🇦 المغرب Morocco|149:🇲🇲 ميانمار Myanmar|152:🇳🇵 نيبال Nepal|159:🇳🇬 نيجيريا Nigeria|164:🇴🇲 عُمان Oman|165:🇵🇰 باكستان Pakistan|176:🇶🇦 قطر Qatar|186:🇸🇦 السعودية Saudi Arabia|201:🇱🇰 سريلانكا Sri Lanka|219:🇹🇳 تونس Tunisia|229:🇺🇾 أوروغواي Uruguay|230:🇺🇿 أوزبكستان Uzbekistan|233:🇻🇪 فنزويلا Venezuela";
 const its=list.split("|").map(x=>{const p=x.split(":");return{id:p[0],n:p[1]}});
 let txt="",fn="server.conf",u="";
@@ -63,13 +72,15 @@ function getPk(){return document.getElementById("pkIn").value.trim()||"YOUR_PRIV
 function rnd(l){const s=document.getElementById("sel");s.innerHTML="";l.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.text=c.n;s.add(o)})}
 function flt(){const v=document.getElementById("q").value.toLowerCase();rnd(its.filter(c=>c.n.toLowerCase().includes(v)))}
 function bdg(l){return l<30?"🟢 ممتاز":l<=60?"🟡 متوسط":"🔴 مزدحم"}
-function show(s){const wg=s.technologies.find(t=>t.identifier==="wireguard_udp");fn=s.hostname.split(".")[0]+".conf";txt="[Interface]\nPrivateKey = "+getPk()+"\nAddress = 10.5.0.2/32\nDNS = 103.86.96.100\nMTU = 1420\n\n[Peer]\nPublicKey = "+wg.metadata[0].value+"\nAllowedIPs = 0.0.0.0/0\nEndpoint = "+s.station+":51820\nPersistentKeepalive = 25";document.getElementById("st").innerText="✅ "+s.name+" | الضغط: "+s.load+"% ("+bdg(s.load)+")";document.getElementById("pv").style.display="block";document.getElementById("pv").innerText=txt;document.getElementById("dl").style.display="block";document.getElementById("dl").innerText="📥 تنزيل ملف ("+fn+")";document.getElementById("cp").style.display="block";document.getElementById("fb").style.display="none"}
-async function workerFetch(url){const r=await fetch(myWorker+encodeURIComponent(url));if(!r.ok)throw 0;return await r.json()}
-async function chk(l,id){document.getElementById("st").innerText="⏳ جاري فحص "+l+"...";["pv","dl","cp","fb"].forEach(i=>document.getElementById(i).style.display="none");u=api+"/v1/servers?filters[servers.id]="+id+"&fields[servers.load]&fields[servers.status]";try{const d=await workerFetch(u),s=Array.isArray(d)?d[0]:d;document.getElementById("st").innerText=l+" — الضغط: "+s.load+"% ("+bdg(s.load)+")"}catch(e){document.getElementById("st").innerText="⚠️ اضغط الزر البرتقالي بالأسفل 👇";document.getElementById("fb").style.display="block"}}
-async function go(){const id=document.getElementById("sel").value;if(!id)return;document.getElementById("st").innerText="⏳ جاري الجلب التلقائي...";["pv","dl","cp","fb"].forEach(i=>document.getElementById(i).style.display="none");u=api+"/v1/servers/recommendations?filters[country_id]="+id+"&filters[servers_technologies][identifier]=wireguard_udp&limit=1";try{const d=await workerFetch(u),s=Array.isArray(d)?d[0]:d;if(s&&s.station)show(s);else throw 0}catch(e){document.getElementById("st").innerText="⚠️ تعذر الجلب — جرّب يدوياً 👇";document.getElementById("fb").style.display="block"}}
-function man(){try{const d=JSON.parse(document.getElementById("raw").value.trim());show(Array.isArray(d)?d[0]:d)}catch(e){}}
+async function pingHost(h){const t=performance.now();try{await fetch("https://"+h,{mode:"no-cors",cache:"no-store"})}catch(e){}return Math.round(performance.now()-t)}
+async function show(s,c){const loc=(s.locations&&s.locations[0]&&s.locations[0].country)?(s.locations[0].country.city.name+" / "+s.locations[0].country.code):"متصل";document.getElementById("st").innerText="⏳ قياس البنق...";const ms=await pingHost(s.hostname);document.getElementById("st").innerText="✅ "+s.name+" ("+s.status+")";document.getElementById("stats").style.display="grid";document.getElementById("vPing").innerText=ms+" ms "+(ms<140?"🟢":ms<220?"🟡":"🔴");document.getElementById("vLoad").innerText=s.load+"% ("+bdg(s.load)+")";document.getElementById("vLoc").innerText=loc;document.getElementById("vIp").innerText=s.station||"—";document.getElementById("fb").style.display="none";if(c&&s.technologies){const wg=s.technologies.find(t=>t.identifier==="wireguard_udp");fn=s.hostname.split(".")[0]+".conf";txt="[Interface]\nPrivateKey = "+getPk()+"\nAddress = 10.5.0.2/32\nDNS = 103.86.96.100\nMTU = 1420\n\n[Peer]\nPublicKey = "+wg.metadata[0].value+"\nAllowedIPs = 0.0.0.0/0\nEndpoint = "+s.station+":51820\nPersistentKeepalive = 25";document.getElementById("pv").style.display="block";document.getElementById("pv").innerText=txt;document.getElementById("dl").style.display="block";document.getElementById("dl").innerText="📥 تنزيل ملف ("+fn+")";document.getElementById("cp").style.display="block"}}
+function hideAll(){["stats","pv","dl","cp","fb"].forEach(i=>document.getElementById(i).style.display="none")}
+async function wf(url){const r=await fetch(myWorker+encodeURIComponent(url));if(!r.ok)throw 0;return await r.json()}
+async function chk(l,id){document.getElementById("st").innerText="⏳ فحص "+l+"...";hideAll();u=api+"/v1/servers?filters[servers.id]="+id;try{const d=await wf(u);await show(Array.isArray(d)?d[0]:d,false)}catch(e){document.getElementById("st").innerText="⚠️ اضغط بالأسفل 👇";document.getElementById("fb").style.display="block"}}
+async function go(){const id=document.getElementById("sel").value;if(!id)return;document.getElementById("st").innerText="⏳ فحص وقياس البنق...";hideAll();u=api+"/v1/servers/recommendations?filters[country_id]="+id+"&filters[servers_technologies][identifier]=wireguard_udp&limit=1";try{const d=await wf(u),s=Array.isArray(d)?d[0]:d;if(s&&s.station)await show(s,true);else throw 0}catch(e){document.getElementById("st").innerText="⚠️ تعذر الجلب 👇";document.getElementById("fb").style.display="block"}}
+function man(){try{const d=JSON.parse(document.getElementById("raw").value.trim());show(Array.isArray(d)?d[0]:d,true)}catch(e){}}
 function dl(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download=fn;a.click()}
-function cp(){navigator.clipboard.writeText(txt);alert("تم النسخ بمفتاحك الخاص!")}
+function cp(){navigator.clipboard.writeText(txt);alert("تم النسخ!")}
 rnd(its);
 </script>
 </body>
